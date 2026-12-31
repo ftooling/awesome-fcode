@@ -1,0 +1,62 @@
+name: Submit an entry
+description: Suggest a new resource for Awesome fcode.
+title: "[Entry]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an entry. Please provide verifiable details and check CONTRIBUTING.md first.
+  - type: input
+    id: entry-name
+    attributes:
+      label: Entry name
+      description: Short name shown in the list.
+      placeholder: fsecurity
+    validations:
+      required: true
+  - type: input
+    id: entry-url
+    attributes:
+      label: GitHub or documentation URL
+      description: Canonical HTTPS URL for the repository or documentation.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Official Vertical Pack
+        - MCP Server Setup
+        - Policy Template
+        - Workflow
+        - Documentation or Guide
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: commit-sha
+    attributes:
+      label: Commit SHA
+      description: Required for vertical packs. Use the exact 40-character commit SHA referenced with --pin <40-char-sha>.
+      placeholder: 40-character commit SHA
+    validations:
+      required: false
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Verified license identifier or name for the linked project.
+      placeholder: AGPL-3.0-or-later
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two factual sentences about what the entry does.
+      placeholder: Scope-bound security audit and authorized penetration testing vertical for fcode.
+      rows: 4
+    validations:
+      required: true
